@@ -1,0 +1,6 @@
+{
+  "name": "GasNiaga",
+  "description": "Aplikasi distribusi penjualan gas dari Pertamina ke lapak-lapak lengkap dengan pencatatan stok, piutang, biaya operasional, dan laporan laba rugi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

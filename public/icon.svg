@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="120" y1="90" x2="392" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="55%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <rect x="16" y="16" width="480" height="480" rx="100" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="6" />
+  <!-- LPG Cylinder Silhouette -->
+  <rect x="220" y="100" width="72" height="24" rx="8" fill="#F59E0B" />
+  <rect x="244" y="124" width="24" height="22" fill="#D97706" />
+  <rect x="152" y="146" width="208" height="236" rx="56" fill="url(#amberGrad)" />
+  <rect x="166" y="382" width="180" height="26" rx="13" fill="#B45309" />
+  <!-- Flame Emblem Cutout -->
+  <path
+    d="M256 196C256 196 306 238 306 280C306 307.614 283.614 330 256 330C228.386 330 206 307.614 206 280C206 260 218 242 230 229C230 243 238 251 246 254C244 231 249 210 256 196Z"
+    fill="#020617"
+  />
+  <path
+    d="M256 266C256 266 276 281 276 297C276 308.046 267.046 317 256 317C244.954 317 236 308.046 236 297C236 287 244 277 256 266Z"
+    fill="#FBBF24"
+  />
+</svg>
