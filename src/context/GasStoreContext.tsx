@@ -114,6 +114,21 @@ export const GasStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const refreshFromBackend = useCallback(async (): Promise<'local' | 'mysql'> => {
     try {
       const res = await fetch('/api/bootstrap', { cache: 'no-store' });
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+
+      if (!isJson) {
+        setBackendMode((prev) => {
+          if (prev === 'mysql') {
+            setErrorMessage('Koneksi ke server database terganggu. Silakan coba lagi.');
+            return 'mysql';
+          }
+          setData(loadLocalFallback());
+          return 'local';
+        });
+        return 'local';
+      }
+
       const payload = (await res.json().catch(() => ({}))) as {
         mode?: string;
         data?: AppDataState | null;
@@ -131,6 +146,15 @@ export const GasStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
 
       if (res.ok && payload.mode === 'local') {
+        setBackendMode((prev) => {
+          if (prev === 'mysql') return 'mysql';
+          setData(loadLocalFallback());
+          return 'local';
+        });
+        return 'local';
+      }
+
+      if (res.status === 404 || !payload.mode) {
         setBackendMode((prev) => {
           if (prev === 'mysql') return 'mysql';
           setData(loadLocalFallback());

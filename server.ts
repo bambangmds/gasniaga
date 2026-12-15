@@ -704,4 +704,8 @@ async function startServer(): Promise<void> {
   });
 }
 
-startServer();
+export { app };
+
+if (!process.env.VERCEL) {
+  startServer();
+}
